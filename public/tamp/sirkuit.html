@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suzuka Motion Path</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: { track: '#C8FF00', car: '#f59e0b', glow: '#60a5fa' }
+    }
+  }
+}
+</script>
+</head>
+<body class="bg-zinc-950 min-h-screen flex flex-col items-center justify-center gap-6 p-8">
+
+  <h1 class="text-zinc-100 text-xl font-semibold tracking-widest uppercase">Suzuka Circuit</h1>
+
+  <div id="stage" class="relative w-[304px] h-[112px]">
+    <svg id="track-svg" viewBox="0 0 304 112" class="w-full h-full">
+      <title>Suzuka</title>
+
+      <!-- Ghost / base track -->
+      <path id="ghost"
+        d="M189.142857,4 C227.456875,4 248.420457,4.00974888 256.864191,4.00974888 C263.817211,4.00974888 271.61219,3.69583517 274.986231,6.63061513 C276.382736,7.84531176 279.193529,11.3814152 280.479499,13.4815847 C281.719344,15.5064248 284.841964,20.3571626 275.608629,20.3571626 C265.817756,20.3571626 247.262478,19.9013915 243.955117,19.9013915 C239.27946,19.9013915 235.350655,24.7304885 228.6344,24.7304885 C224.377263,24.7304885 219.472178,21.0304113 214.535324,21.0304113 C207.18393,21.0304113 200.882842,30.4798911 194.124187,30.4798911 C186.992968,30.4798911 182.652552,23.6245972 173.457298,23.6245972 C164.83277,23.6245972 157.191045,31.5424105 157.191045,39.1815359 C157.191045,48.466779 167.088672,63.6623005 166.666679,66.9065088 C166.378668,69.1206889 155.842137,79.2568633 151.508744,77.8570506 C145.044576,75.7689355 109.126667,61.6405346 98.7556561,52.9785141 C96.4766876,51.0750861 89.3680347,39.5769094 83.4195005,38.5221785 C80.6048001,38.0231057 73.0179337,38.7426555 74.4158694,42.6956376 C76.7088819,49.1796531 86.3280337,64.1214904 87.1781062,66.9065088 C88.191957,70.2280995 86.4690152,77.0567847 82.2060607,79.2503488 C79.2489435,80.7719756 73.1324132,82.8858479 64.7015706,83.0708761 C55.1604808,83.2802705 44.4254811,80.401884 39.1722168,80.401884 C25.7762119,80.401884 24.3280517,89.1260466 22.476679,94.4501705 C21.637667,96.8629767 20.4337535,108 33.2301959,108 C37.8976087,108 45.0757044,107.252595 53.4789069,103.876424 C61.8821095,100.500252 122.090049,78.119656 128.36127,75.3523302 C141.413669,69.5926477 151.190142,68.4987755 147.018529,52.0784879 C143.007818,36.291544 143.396957,23.4057975 145.221196,19.6589263 C146.450194,17.1346449 148.420955,14.8552817 153.206723,15.7880203 C155.175319,16.1716965 155.097637,15.0525421 156.757598,11.3860986 C158.417558,7.71965506 161.842736,4.00974888 167.736963,4.00974888 C177.205308,4.00974888 184.938832,4 189.142857,4 Z"
+        stroke="#ffffff10" stroke-width="2" fill="none"
+      />
+
+      <!-- Animated draw track -->
+      <path id="drawn"
+        d="M189.142857,4 C227.456875,4 248.420457,4.00974888 256.864191,4.00974888 C263.817211,4.00974888 271.61219,3.69583517 274.986231,6.63061513 C276.382736,7.84531176 279.193529,11.3814152 280.479499,13.4815847 C281.719344,15.5064248 284.841964,20.3571626 275.608629,20.3571626 C265.817756,20.3571626 247.262478,19.9013915 243.955117,19.9013915 C239.27946,19.9013915 235.350655,24.7304885 228.6344,24.7304885 C224.377263,24.7304885 219.472178,21.0304113 214.535324,21.0304113 C207.18393,21.0304113 200.882842,30.4798911 194.124187,30.4798911 C186.992968,30.4798911 182.652552,23.6245972 173.457298,23.6245972 C164.83277,23.6245972 157.191045,31.5424105 157.191045,39.1815359 C157.191045,48.466779 167.088672,63.6623005 166.666679,66.9065088 C166.378668,69.1206889 155.842137,79.2568633 151.508744,77.8570506 C145.044576,75.7689355 109.126667,61.6405346 98.7556561,52.9785141 C96.4766876,51.0750861 89.3680347,39.5769094 83.4195005,38.5221785 C80.6048001,38.0231057 73.0179337,38.7426555 74.4158694,42.6956376 C76.7088819,49.1796531 86.3280337,64.1214904 87.1781062,66.9065088 C88.191957,70.2280995 86.4690152,77.0567847 82.2060607,79.2503488 C79.2489435,80.7719756 73.1324132,82.8858479 64.7015706,83.0708761 C55.1604808,83.2802705 44.4254811,80.401884 39.1722168,80.401884 C25.7762119,80.401884 24.3280517,89.1260466 22.476679,94.4501705 C21.637667,96.8629767 20.4337535,108 33.2301959,108 C37.8976087,108 45.0757044,107.252595 53.4789069,103.876424 C61.8821095,100.500252 122.090049,78.119656 128.36127,75.3523302 C141.413669,69.5926477 151.190142,68.4987755 147.018529,52.0784879 C143.007818,36.291544 143.396957,23.4057975 145.221196,19.6589263 C146.450194,17.1346449 148.420955,14.8552817 153.206723,15.7880203 C155.175319,16.1716965 155.097637,15.0525421 156.757598,11.3860986 C158.417558,7.71965506 161.842736,4.00974888 167.736963,4.00974888 C177.205308,4.00974888 184.938832,4 189.142857,4 Z"
+        stroke="#C8FF00" stroke-width="2.5" fill="none"
+        stroke-linecap="round"
+      />
+
+      <!-- Glow track (same path, thicker + blurred via filter) -->
+      <defs>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="2" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <path id="drawn-glow"
+        d="M189.142857,4 C227.456875,4 248.420457,4.00974888 256.864191,4.00974888 C263.817211,4.00974888 271.61219,3.69583517 274.986231,6.63061513 C276.382736,7.84531176 279.193529,11.3814152 280.479499,13.4815847 C281.719344,15.5064248 284.841964,20.3571626 275.608629,20.3571626 C265.817756,20.3571626 247.262478,19.9013915 243.955117,19.9013915 C239.27946,19.9013915 235.350655,24.7304885 228.6344,24.7304885 C224.377263,24.7304885 219.472178,21.0304113 214.535324,21.0304113 C207.18393,21.0304113 200.882842,30.4798911 194.124187,30.4798911 C186.992968,30.4798911 182.652552,23.6245972 173.457298,23.6245972 C164.83277,23.6245972 157.191045,31.5424105 157.191045,39.1815359 C157.191045,48.466779 167.088672,63.6623005 166.666679,66.9065088 C166.378668,69.1206889 155.842137,79.2568633 151.508744,77.8570506 C145.044576,75.7689355 109.126667,61.6405346 98.7556561,52.9785141 C96.4766876,51.0750861 89.3680347,39.5769094 83.4195005,38.5221785 C80.6048001,38.0231057 73.0179337,38.7426555 74.4158694,42.6956376 C76.7088819,49.1796531 86.3280337,64.1214904 87.1781062,66.9065088 C88.191957,70.2280995 86.4690152,77.0567847 82.2060607,79.2503488 C79.2489435,80.7719756 73.1324132,82.8858479 64.7015706,83.0708761 C55.1604808,83.2802705 44.4254811,80.401884 39.1722168,80.401884 C25.7762119,80.401884 24.3280517,89.1260466 22.476679,94.4501705 C21.637667,96.8629767 20.4337535,108 33.2301959,108 C37.8976087,108 45.0757044,107.252595 53.4789069,103.876424 C61.8821095,100.500252 122.090049,78.119656 128.36127,75.3523302 C141.413669,69.5926477 151.190142,68.4987755 147.018529,52.0784879 C143.007818,36.291544 143.396957,23.4057975 145.221196,19.6589263 C146.450194,17.1346449 148.420955,14.8552817 153.206723,15.7880203 C155.175319,16.1716965 155.097637,15.0525421 156.757598,11.3860986 C158.417558,7.71965506 161.842736,4.00974888 167.736963,4.00974888 C177.205308,4.00974888 184.938832,4 189.142857,4 Z"
+        stroke="#60a5fa" stroke-width="5" fill="none"
+        stroke-linecap="round" opacity="0.3" filter="url(#glow)"
+      />
+    </svg>
+
+    <!-- Car element -->
+    <div id="car"
+      class="absolute bg-white rounded-sm pointer-events-none"
+      style="width:16px;height:8px;left:-8px;top:-4px;transform-origin:center center;box-shadow:0 0 8px #f59e0b,0 0 16px #f59e0b88"
+    ></div>
+  </div>
+
+  <!-- Controls -->
+  <div class="flex items-center gap-4">
+    <button id="btn-toggle"
+      class="px-4 py-1.5 rounded-full bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-semibold tracking-wider uppercase transition-all">
+      Pause
+    </button>
+    <div class="flex items-center gap-2 text-zinc-400 text-xs">
+      <span>Speed</span>
+      <input id="speed" type="range" min="1000" max="10000" value="5000" step="500"
+        class="w-28 accent-blue-500 cursor-pointer">
+    </div>
+    <span id="lap-count" class="text-zinc-500 text-xs">Lap: 0</span>
+  </div>
+
+<script>
+const path      = document.getElementById('drawn');
+const pathGlow  = document.getElementById('drawn-glow');
+const car       = document.getElementById('car');
+const btnToggle = document.getElementById('btn-toggle');
+const speedCtrl = document.getElementById('speed');
+const lapCount  = document.getElementById('lap-count');
+const stage     = document.getElementById('stage');
+
+const totalLen  = path.getTotalLength();
+let duration    = parseInt(speedCtrl.value);   // ms per lap
+let startTs     = null;
+let pausedAt    = 0;
+let paused      = false;
+let rafId       = null;
+let lap         = 0;
+
+// --- SVG viewBox → DOM pixel mapping ---
+function svgToDom(svgX, svgY) {
+  const svg    = document.getElementById('track-svg');
+  const vb     = svg.viewBox.baseVal;           // 0 0 304 112
+  const rect   = stage.getBoundingClientRect();
+  const scaleX = rect.width  / vb.width;
+  const scaleY = rect.height / vb.height;
+  return {
+    x: svgX * scaleX,
+    y: svgY * scaleY
+  };
+}
+
+// Initialise stroke-dash so track starts invisible
+path.style.strokeDasharray  = totalLen;
+path.style.strokeDashoffset = totalLen;
+pathGlow.style.strokeDasharray  = totalLen;
+pathGlow.style.strokeDashoffset = totalLen;
+
+function tick(ts) {
+  if (paused) return;
+  if (!startTs) startTs = ts - pausedAt;
+
+  const elapsed  = ts - startTs;
+  const progress = (elapsed % duration) / duration;   // 0 → 1 looping
+
+  // detect lap completion
+  const currentLap = Math.floor(elapsed / duration);
+  if (currentLap > lap) {
+    lap = currentLap;
+    lapCount.textContent = `Lap: ${lap}`;
+  }
+
+  // --- Draw track ---
+  const drawn = progress * totalLen;
+  path.style.strokeDashoffset     = totalLen - drawn;
+  pathGlow.style.strokeDashoffset = totalLen - drawn;
+
+  // --- Move car along path ---
+  const pt     = path.getPointAtLength(drawn);
+  const ahead  = path.getPointAtLength(Math.min(drawn + 1, totalLen));
+  const angle  = Math.atan2(ahead.y - pt.y, ahead.x - pt.x) * (180 / Math.PI);
+
+  const dom = svgToDom(pt.x, pt.y);
+  car.style.transform = `translate(${dom.x}px, ${dom.y}px) rotate(${angle}deg)`;
+
+  rafId = requestAnimationFrame(tick);
+}
+
+rafId = requestAnimationFrame(tick);
+
+// Pause / Resume
+btnToggle.addEventListener('click', () => {
+  paused = !paused;
+  btnToggle.textContent = paused ? 'Resume' : 'Pause';
+  btnToggle.classList.toggle('bg-zinc-600', paused);
+  btnToggle.classList.toggle('bg-blue-600', !paused);
+  if (!paused) {
+    pausedAt = performance.now() - startTs;   // preserve elapsed
+    startTs  = null;
+    rafId    = requestAnimationFrame(tick);
+  } else {
+    cancelAnimationFrame(rafId);
+    pausedAt = performance.now() - startTs;
+  }
+});
+
+// Speed slider → restart loop cleanly
+speedCtrl.addEventListener('input', () => {
+  duration  = parseInt(speedCtrl.value);
+  startTs   = null;   // recalculate on next tick
+  pausedAt  = 0;
+  lap       = 0;
+  lapCount.textContent = 'Lap: 0';
+  // reset draw
+  path.style.strokeDashoffset     = totalLen;
+  pathGlow.style.strokeDashoffset = totalLen;
+});
+
+// Resize: recalculate position without resetting progress
+window.addEventListener('resize', () => {});   // handled by svgToDom live
+</script>
+</body>
+</html>
